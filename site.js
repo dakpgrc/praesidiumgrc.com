@@ -1,0 +1,31 @@
+{
+  const ico = {
+    grid: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+    check: '<path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+    doc: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+    risk: '<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/>',
+    cycle: '<path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8"/><path d="M18 2v4h-4M6 22v-4h4"/>'
+  };
+  const svc = [
+    ['grid', 'Control framework design', 'A control set organized by domain, from governance and access to network, platform and vendor management, with owners, frequencies and evidence defined for each control.'],
+    ['check', 'Audit readiness', 'Evidence organized, documentation gaps triaged and control ownership made formal in the weeks before your auditor arrives.'],
+    ['search', 'Gap analysis', 'Reverse-coverage checks that show which requirements in a standard have no control behind them, so nothing surprises you in fieldwork.'],
+    ['doc', 'Policies and procedures', 'A consistent, numbered policy and procedure library written to match how your teams actually operate.'],
+    ['risk', 'Risk management', 'A working risk register and governance operating model that leadership can review and act on.'],
+    ['cycle', 'Compliance as a service', 'Ongoing program management after the audit: control monitoring, evidence collection and reporting on a regular cadence.']
+  ];
+  document.getElementById('svc').innerHTML = svc.map(([i, t, d]) =>
+    `<div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+  const steps = [
+    ['Assess', 'Review what exists today: policies, controls, evidence and the audits on your calendar.'],
+    ['Design', 'Build the control framework and assign an owner to every control.'],
+    ['Map', 'Crosswalk each control to your frameworks and close the gaps the mapping exposes.'],
+    ['Prepare', 'Assemble evidence and walk owners through what the auditor will ask.'],
+    ['Run', 'Keep the program current between audits, or hand it to your team.']
+  ];
+  document.getElementById('steps').innerHTML = steps.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('');
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+}
